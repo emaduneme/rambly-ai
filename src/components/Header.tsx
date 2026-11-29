@@ -7,13 +7,15 @@ interface HeaderProps {
   onGoHome: () => void;
   onGoLanding?: () => void;
   hasContent: boolean;
+  onSignOut: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   onDelete,
   onGoHome,
   onGoLanding,
-  hasContent
+  hasContent,
+  onSignOut
 }) => {
   return (
     <header className="flex items-center justify-between px-4 sm:px-8 pt-3 pb-3 sm:pt-4 sm:pb-4 bg-white/80 backdrop-blur-xl border-b border-neutral-100/80 sticky top-0 z-10 safe-top">
@@ -42,6 +44,12 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="hidden sm:inline">Delete</span>
           </button>
         )}
+        <button
+          onClick={onSignOut}
+          className="px-3 py-1.5 text-sm font-medium text-neutral-400 hover:text-ink rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+        >
+          Sign out
+        </button>
       </div>
     </header>
   );

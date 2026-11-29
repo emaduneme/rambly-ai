@@ -37,9 +37,10 @@ export function useAudioRecorder() {
       setAnalyser(analyserNode);
 
       // Media Recorder
-      let options = { mimeType: 'audio/webm' };
-      if (!MediaRecorder.isTypeSupported('audio/webm')) {
-        options = { mimeType: '' }; // Let browser choose default
+      // 32 kbps is plenty for speech and keeps 5 minutes near 1.2 MB, well under Vercel's 4.5 MB request limit.
+      const options: MediaRecorderOptions = { audioBitsPerSecond: 32000 };
+      if (MediaRecorder.isTypeSupported('audio/webm')) {
+        options.mimeType = 'audio/webm'; // Otherwise the browser picks (Safari: mp4)
       }
 
       const mediaRecorder = new MediaRecorder(stream, options);
@@ -53,7 +54,9 @@ export function useAudioRecorder() {
       };
 
       mediaRecorder.onstop = () => {
-        const blob = new Blob(chunksRef.current, { type: 'audio/webm' });
+        // Use the format the browser actually recorded (Safari records mp4, not webm).
+        const blob = new Blob(chunksRef.current, { type: mediaRecorder.mimeType || 'audio/webm' });
+        chunksRef.current = [];
         setAudioBlob(blob);
         stopTimer();
       };

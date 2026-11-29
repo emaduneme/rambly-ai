@@ -7,10 +7,12 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "check:api": "node --experimental-test-module-mocks --experimental-strip-types --env-file=.env --no-warnings scripts/check-api.mjs"
   },
   "dependencies": {
     "@google/genai": "^0.8.0",
+    "@supabase/supabase-js": "^2.119.0",
     "@tailwindcss/typography": "^0.5.19",
     "clsx": "^2.1.1",
     "framer-motion": "^12.34.3",

@@ -59,7 +59,9 @@ export const Library: React.FC<LibraryProps> = ({ onSelectNote, triggerRefresh }
     const prefersReducedMotion = useReducedMotion();
 
     useEffect(() => {
-        setNotes(storage.getNotes());
+        storage.getNotes()
+            .then(setNotes)
+            .catch(err => console.error('Failed to load notes', err));
     }, [triggerRefresh]);
 
     useEffect(() => {
@@ -76,9 +78,10 @@ export const Library: React.FC<LibraryProps> = ({ onSelectNote, triggerRefresh }
     const handleDeleteClick = (e: React.MouseEvent, id: string) => {
         e.stopPropagation();
         if (confirmingDeleteId === id) {
-            storage.deleteNote(id);
-            setNotes(storage.getNotes());
             setConfirmingDeleteId(null);
+            storage.deleteNote(id)
+                .then(() => setNotes(prev => prev.filter(note => note.id !== id)))
+                .catch(err => console.error('Failed to delete note', err));
         } else {
             setConfirmingDeleteId(id);
         }

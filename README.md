@@ -77,7 +77,7 @@ npm install
 # Create your environment file
 cp .env.example .env
 # Then add your API keys to .env:
-# GEMINI_API_KEY=your_gemini_key_here
+# GROQ_API_KEY=your_groq_key_here
 # OPENROUTER_API_KEY=your_openrouter_key_here
 
 # Start the dev server

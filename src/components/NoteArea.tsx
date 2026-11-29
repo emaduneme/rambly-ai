@@ -1,18 +1,17 @@
 import React, { useRef, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { Copy, Check, Sparkles, ArrowLeft, Clock, Tag, Plus } from 'lucide-react';
+import { Copy, Check, ArrowLeft, Clock, Tag, Plus } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 interface NoteAreaProps {
   content: string;
   onContentChange: (content: string) => void;
   onCopy: () => void;
-  onRefine?: () => void;
   onStartRecording?: () => void;
   onGoBack?: () => void;
   copied: boolean;
   isProcessing: boolean;
-  processingStage: 'idle' | 'transcribing' | 'polishing' | 'cleaning';
+  processingStage: 'idle' | 'transcribing' | 'cleaning';
   noteDate?: number;
   contextName?: string;
   rawContent?: string;
@@ -37,7 +36,6 @@ export const NoteArea: React.FC<NoteAreaProps> = ({
   content,
   onContentChange,
   onCopy,
-  onRefine,
   onStartRecording,
   onGoBack,
   copied,
@@ -89,7 +87,6 @@ export const NoteArea: React.FC<NoteAreaProps> = ({
           <p className="text-sm font-medium text-neutral-400 tracking-wide">
             {processingStage === 'transcribing' && 'Listening to your thoughts...'}
             {processingStage === 'cleaning' && 'Organizing your notes...'}
-            {processingStage === 'polishing' && 'Polishing your note...'}
             {processingStage === 'idle' && 'Processing...'}
           </p>
         </motion.div>
@@ -160,16 +157,6 @@ export const NoteArea: React.FC<NoteAreaProps> = ({
                       }`}
                   >
                     {isShowingRaw ? 'View Final' : 'View Original'}
-                  </motion.button>
-                )}
-                {!isShowingRaw && onRefine && (
-                  <motion.button
-                    onClick={onRefine}
-                    whileTap={{ scale: 0.95 }}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 bg-white text-neutral-600 hover:text-ink border border-neutral-200 hover:border-neutral-300 shadow-sm hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                  >
-                    <Sparkles size={16} />
-                    Polish further
                   </motion.button>
                 )}
                 <motion.button
