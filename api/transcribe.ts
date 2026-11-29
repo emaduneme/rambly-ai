@@ -1,20 +1,35 @@
-import { GoogleGenAI } from '@google/genai';
+import OpenAI from 'openai';
+import { checkQuota } from './_lib/quota';
+import { hasWords, routeError } from './_lib/http';
 
-const MODEL_NAME_AUDIO = 'gemini-2.5-flash';
+// Groq's speech-to-text is OpenAI-compatible, so the installed openai SDK covers it.
+const MODEL_NAME_AUDIO = 'whisper-large-v3-turbo';
 const MAX_AUDIO_BASE64_CHARS = 8000000;
 const MAX_MIME_TYPE_CHARS = 100;
+
+// ponytail: known whole-transcript Whisper outputs for silence. A user who really says only "Thank you" gets
+// "no words" too, which is fine for a notes app. Add phrases here if new ones show up in testing.
+const SILENCE_HALLUCINATIONS = new Set([
+    'thank you', 'thanks for watching', 'thank you for watching', 'thank you so much for watching',
+    'you', 'bye', 'subtitles by the amaraorg community',
+]);
+const normalize = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/g, ' ').trim();
 
 export const config = {
     runtime: 'edge',
 };
 
 // Initialize on the server
-const ai = new GoogleGenAI({
-    apiKey: process.env.GEMINI_API_KEY || '',
+const groq = new OpenAI({
+    baseURL: 'https://api.groq.com/openai/v1',
+    apiKey: process.env.GROQ_API_KEY || '',
 });
 
 export async function POST(req: Request) {
     try {
+        const denied = await checkQuota(req, 'transcribe');
+        if (denied) return denied;
+
         const { audioBase64, mimeType } = await req.json();
 
         if (!audioBase64 || !mimeType) {
@@ -42,32 +57,31 @@ export async function POST(req: Request) {
             });
         }
 
-        const response = await ai.models.generateContent({
+        // Groq picks the decoder from the file extension, e.g. "audio/webm;codecs=opus" -> "webm".
+        const extension = mimeType.split('/')[1]?.split(';')[0] || 'webm';
+        const bytes = Uint8Array.from(atob(audioBase64), (c) => c.charCodeAt(0));
+        const file = new File([bytes], `recording.${extension}`, { type: mimeType });
+
+        const response = await groq.audio.transcriptions.create({
             model: MODEL_NAME_AUDIO,
-            contents: {
-                parts: [
-                    { text: 'Generate a complete, detailed transcript of this audio. Preserve the speaker\'s intent and all substantive content. Do not add commentary — just transcribe.' },
-                    {
-                        inlineData: {
-                            mimeType: mimeType,
-                            data: audioBase64,
-                        },
-                    },
-                ],
-            },
+            file,
         });
 
-        return new Response(JSON.stringify({ transcript: response.text || '' }), {
+        // Noise comes back as "" or " .". Digital silence comes back as "Thank you." (a Whisper hallucination).
+        // Groq's no_speech_prob is always 0, so it can't catch this. Don't pass either on to cleanup.
+        const transcript = (response.text || '').trim();
+        if (!hasWords(transcript) || SILENCE_HALLUCINATIONS.has(normalize(transcript))) {
+            return new Response(JSON.stringify({ error: "We didn't catch any words. Check your mic and try again." }), {
+                status: 422,
+                headers: { 'Content-Type': 'application/json' },
+            });
+        }
+
+        return new Response(JSON.stringify({ transcript }), {
             status: 200,
             headers: { 'Content-Type': 'application/json' },
         });
     } catch (error: any) {
-        console.error('API Error:', error);
-        const status = error?.status || 500;
-        const message = error?.message || 'Failed to process audio';
-        return new Response(JSON.stringify({ error: message }), {
-            status,
-            headers: { 'Content-Type': 'application/json' },
-        });
+        return routeError(error, "We couldn't read that recording. Please try again.");
     }
 }

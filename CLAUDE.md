@@ -27,7 +27,8 @@ They share no code. Each one deploys as its own Vercel project.
 - `src/App.tsx`: screens and state. `src/components/`: Landing, Header, Footer (record button), NoteArea, Library, ContextSelector.
 - `src/hooks/useAudioRecorder.ts`: browser recording.
 - `src/lib/`: `gemini.ts` (client calls), `storage.ts` (local library), `contexts.ts` (writing contexts).
-- `api/transcribe.ts`: audio to text with Gemini (`gemini-2.5-flash`). Needs `GEMINI_API_KEY`.
+- `api/transcribe.ts`: audio to text with Groq Whisper (`whisper-large-v3-turbo`). Needs `GROQ_API_KEY`.
+- `api/tts.ts`: text to speech with Groq Orpheus (`canopylabs/orpheus-v1-english`), WAV out, 200 characters max per request. Needs `GROQ_API_KEY`.
 - `api/process.ts`: text cleanup through OpenRouter (`google/gemma-3-27b-it`). Needs `OPENROUTER_API_KEY`.
 
 ### Waitlist page (`landing/`)

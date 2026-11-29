@@ -1,30 +1,31 @@
 // The Gemini SDK is now safely isolated on the backend in the /api directory.
 // This file simply provides the frontend interfaces to interact with our secure Serverless endpoints.
 
+import { supabase } from './supabase';
+
+// Every API route needs the signed-in user's token.
+async function authHeaders(): Promise<Record<string, string>> {
+  const { data } = await supabase.auth.getSession();
+  return {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${data.session?.access_token ?? ''}`,
+  };
+}
+
 function handleApiError(error: any): never {
   if (error?.name === 'AbortError') {
     throw error;
   }
   console.error('API Error:', error);
-  if (error?.status === 429) {
-    throw new Error('You have hit your Gemini API rate limit. Please try again later. ⏳');
-  }
-  if (error?.status === 402 || error?.status === 403) {
-    throw new Error('Failed to access the Gemini API. Please verify your API key and billing status. 🔑');
-  }
-  if (error?.message) {
-    throw new Error(`AI Processing Error: ${error.message}`);
-  }
-  throw new Error('An unexpected error occurred while contacting the AI model. ⚠️');
+  // Our API routes already return a readable message (sign in, daily limit, no words heard, ...).
+  throw new Error(error?.message || 'Something went wrong. Please try again.');
 }
 
 export async function transcribeAudio(audioBase64: string, mimeType: string, signal?: AbortSignal): Promise<string> {
   try {
     const response = await fetch('/api/transcribe', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: await authHeaders(),
       body: JSON.stringify({ audioBase64, mimeType }),
       signal
     });
@@ -67,9 +68,7 @@ export async function processNoteStream(
   try {
     const response = await fetch('/api/process', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: await authHeaders(),
       body: JSON.stringify({ rawText, fidelity, contextProfile }),
       signal
     });
@@ -93,10 +92,12 @@ export async function processNoteStream(
 
       const chunkText = decoder.decode(value, { stream: true });
       fullText += chunkText;
-      onChunk(fullText);
+      // The model often opens with a blank line, which hides the "# Title" from NoteArea.
+      onChunk(fullText.trimStart());
     }
 
-    return fullText;
+    if (!fullText.trim()) throw new Error('Cleanup came back empty.');
+    return fullText.trim();
   } catch (error: any) {
     handleApiError(error);
   }

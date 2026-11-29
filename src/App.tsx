@@ -4,8 +4,11 @@ import { NoteArea } from './components/NoteArea';
 import { Footer } from './components/Footer';
 import { Library } from './components/Library';
 import { Landing } from './components/Landing';
+import { SignIn } from './components/SignIn';
 import { useAudioRecorder } from './hooks/useAudioRecorder';
 import { storage, Note } from './lib/storage';
+import { supabase } from './lib/supabase';
+import type { Session } from '@supabase/supabase-js';
 import { ContextProfile, FidelityLevel } from './lib/contexts';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
@@ -15,15 +18,15 @@ const AUTO_DISMISS_MS = 5000;
 export default function App() {
   const prefersReducedMotion = useReducedMotion();
   const [hasStarted, setHasStarted] = useState(() => localStorage.getItem('rambly_has_started') === 'true');
+  // undefined while Supabase restores the session, null when signed out.
+  const [session, setSession] = useState<Session | null | undefined>(undefined);
   const [activeContext, setActiveContext] = useState<ContextProfile | null>(null);
   const [selectedNote, setSelectedNote] = useState<Note | null>(null);
 
-  // Store the processed text and its refinement state
   const [content, setContent] = useState<string>('');
-  const [isRefined, setIsRefined] = useState<boolean>(false);
 
   const [isProcessing, setIsProcessing] = useState(false);
-  const [processingStage, setProcessingStage] = useState<'idle' | 'transcribing' | 'polishing' | 'cleaning'>('idle');
+  const [processingStage, setProcessingStage] = useState<'idle' | 'transcribing' | 'cleaning'>('idle');
   const [copied, setCopied] = useState(false);
   const [refreshLibraryTrigger, setRefreshLibraryTrigger] = useState(0);
   const [apiError, setApiError] = useState<string | null>(null);
@@ -35,6 +38,25 @@ export default function App() {
       return () => clearTimeout(timer);
     }
   }, [apiError]);
+
+  const importedLocalNotesRef = useRef(false);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, newSession) => {
+      setSession(newSession);
+      if (event === 'SIGNED_IN' && !importedLocalNotesRef.current) {
+        importedLocalNotesRef.current = true;
+        // Deferred: Supabase advises against awaiting its own calls inside this callback.
+        setTimeout(() => {
+          storage.importLocalNotes()
+            .then(() => setRefreshLibraryTrigger(prev => prev + 1))
+            .catch(err => console.error('Failed to import local notes', err));
+        }, 0);
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, []);
 
   const processedAudioRef = useRef<Blob | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
@@ -74,23 +96,34 @@ export default function App() {
           const { transcribeAudio, processNoteStream } = await import('./lib/gemini');
           const transcription = await transcribeAudio(base64Audio, mimeType, currentAbortController.signal);
           rawTranscriptRef.current = transcription;
+          // Privacy: the audio is never stored. Drop it as soon as we have the transcript.
+          resetRecording();
+          processedAudioRef.current = null;
 
-          // 2. Process with current context layout
+          // 2. Polish with the current context. 'standard' is the default; View Original shows the raw transcript.
           setProcessingStage('cleaning');
-          setIsRefined(false);
 
-          const finalContent = await processNoteStream(
-            transcription,
-            'raw',
-            activeContext,
-            (streamedText) => {
-              setContent(streamedText);
-            },
-            currentAbortController.signal
-          );
+          let finalContent: string;
+          try {
+            finalContent = await processNoteStream(
+              transcription,
+              'standard',
+              activeContext,
+              (streamedText) => {
+                setContent(streamedText);
+              },
+              currentAbortController.signal
+            );
+          } catch (cleanupErr: any) {
+            if (cleanupErr.name === 'AbortError') throw cleanupErr;
+            // The audio is already gone, so never lose the words: save the transcript as the note.
+            finalContent = transcription;
+            setContent(transcription);
+            setApiError(`${String(cleanupErr.message).replace(/\.?$/, ".")} Your transcript was saved as is.`);
+          }
 
           // Save to Library history once generated
-          const savedNote = storage.saveNote(finalContent, activeContext, rawTranscriptRef.current || undefined);
+          const savedNote = await storage.saveNote(finalContent, activeContext, rawTranscriptRef.current || undefined);
           setSelectedNote(savedNote);
           setRefreshLibraryTrigger(prev => prev + 1);
 
@@ -115,52 +148,6 @@ export default function App() {
     }
   }, [activeContext]);
 
-  // Triggers when user clicks Refine Note
-  const handleRefine = async () => {
-    if (!content) return;
-
-    setApiError(null);
-    setIsProcessing(true);
-    setProcessingStage('polishing');
-
-    const currentAbortController = new AbortController();
-    abortControllerRef.current = currentAbortController;
-
-    try {
-      const { processNoteStream } = await import('./lib/gemini');
-      const finalContent = await processNoteStream(
-        content,
-        'standard',
-        activeContext,
-        (streamedText) => {
-          setContent(streamedText);
-        },
-        currentAbortController.signal
-      );
-      // Update the existing note in-place instead of creating a new one
-      if (selectedNote?.id) {
-        const updatedNote = storage.updateNote(selectedNote.id, finalContent);
-        if (updatedNote) setSelectedNote(updatedNote);
-      } else {
-        const savedNote = storage.saveNote(finalContent, activeContext, rawTranscriptRef.current || undefined);
-        setSelectedNote(savedNote);
-      }
-      setRefreshLibraryTrigger(prev => prev + 1);
-
-      setIsRefined(true);
-      setIsProcessing(false);
-      setProcessingStage('idle');
-      abortControllerRef.current = null;
-    } catch (err: any) {
-      if (err.name === 'AbortError') return;
-      console.error('Processing failed:', err);
-      setApiError(err.message || 'Failed to refine note.');
-      setIsProcessing(false);
-      setProcessingStage('idle');
-      abortControllerRef.current = null;
-    }
-  };
-
   const hasAnyContent = content.length > 0;
 
   // Auto-process when audioBlob changes
@@ -182,7 +169,6 @@ export default function App() {
 
       if (processingStage === 'transcribing' || processingStage === 'cleaning') {
         setContent('');
-        setIsRefined(false);
         resetRecording();
         processedAudioRef.current = null;
       }
@@ -191,7 +177,6 @@ export default function App() {
     }
 
     setContent('');
-    setIsRefined(false);
     setSelectedNote(null);
     resetRecording();
     setApiError(null);
@@ -202,7 +187,6 @@ export default function App() {
   const handleGoHome = () => {
     if (isProcessing) return;
     setContent('');
-    setIsRefined(false);
     setSelectedNote(null);
     resetRecording();
     setApiError(null);
@@ -213,7 +197,6 @@ export default function App() {
   const handleSelectNote = (note: Note) => {
     setContent(note.content);
     setSelectedNote(note);
-    setIsRefined(true); // Treat history notes as polished so they don't prompt for trivial refinement 
     setProcessingStage('idle');
   };
 
@@ -228,12 +211,17 @@ export default function App() {
     }
   };
 
-  const handleDelete = () => {
+  const handleDelete = async () => {
     if (!content) return;
 
     // If it's a saved note, delete it from storage
     if (selectedNote?.id) {
-      storage.deleteNote(selectedNote.id);
+      try {
+        await storage.deleteNote(selectedNote.id);
+      } catch (err: any) {
+        setApiError(err.message || 'Failed to delete note.');
+        return;
+      }
       setRefreshLibraryTrigger(prev => prev + 1);
     }
 
@@ -249,6 +237,9 @@ export default function App() {
       }} />
     );
   }
+
+  if (session === undefined) return null;
+  if (!session) return <SignIn />;
 
   return (
     <div className="min-h-screen flex flex-col font-sans text-ink">
@@ -266,6 +257,10 @@ export default function App() {
             setHasStarted(false);
           }}
           hasContent={hasAnyContent}
+          onSignOut={() => {
+            handleGoHome();
+            supabase.auth.signOut();
+          }}
         />
 
         <main className="flex-1 flex flex-col items-center justify-start w-full mt-2 sm:mt-6">
@@ -298,7 +293,6 @@ export default function App() {
             content={content}
             onContentChange={setContent}
             onCopy={handleCopy}
-            onRefine={content ? handleRefine : undefined}
             onStartRecording={startRecording}
             onGoBack={selectedNote ? handleGoHome : undefined}
             copied={copied}
