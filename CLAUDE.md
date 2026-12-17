@@ -33,7 +33,7 @@ They share no code. Each one deploys as its own Vercel project.
 ### Waitlist page (`landing/`)
 
 - `index.html` (home), `confirmed.html`, `privacy.html`.
-- `src/form.ts` (signup + optional step 2), `src/video.ts` (launch video player), `src/analytics.ts` (Umami), `src/utm.ts`.
+- `src/form.ts` (signup + optional step 2), `src/phone.ts` (turning phone), `src/analytics.ts` (Umami), `src/utm.ts`.
 - `api/subscribe.ts` + `api/_lib/`: sends signups to Kit. Env vars are listed in `landing/README.md`.
 
 ## Commands

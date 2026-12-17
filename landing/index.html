@@ -97,79 +97,49 @@
         </div>
       </section>
 
-      <!-- Demo video and how it works, on a dark stage -->
-      <section class="px-4 sm:px-6" aria-labelledby="how-title">
-        <div class="stage mx-auto grid max-w-5xl items-center gap-12 rounded-[24px] px-6 py-12 sm:px-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16 lg:py-16">
-          <div class="lg:order-2">
-            <figure class="demo-video mx-auto" data-video>
-              <video muted loop playsinline preload="metadata" poster="/video/rambly-launch-poster.jpg"
-                aria-label="Demo: someone records a messy ramble on their phone, Rambly transcribes it and turns it into a note, a to-do and a calendar event.">
-                <source src="/video/rambly-launch.mp4" type="video/mp4" />
-              </video>
-              <button type="button" data-video-toggle class="demo-video-toggle" aria-label="Play the demo">
-                <svg data-icon-play width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-                <svg data-icon-pause hidden width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
-              </button>
-            </figure>
-          </div>
-          <div class="lg:order-1">
+      <!-- How it works: the phone turns as you scroll while the app demo plays on its screen (src/phone.ts) -->
+      <section class="phone-act" data-phone-act aria-labelledby="how-title">
+        <div class="phone-sticky">
+          <div class="phone-copy">
             <h2 id="how-title" class="text-title font-semibold tracking-tight">Talk it through. Get your own words back.</h2>
-            <ol class="mt-8 grid gap-6">
-              <li class="flex gap-4">
-                <span class="step-num" aria-hidden="true">1</span>
-                <div>
-                  <h3 class="text-body font-semibold">Talk</h3>
-                  <p class="mt-1 text-small stage-muted">Record yourself talking through the section you're stuck on, messy as it comes out.</p>
-                </div>
-              </li>
-              <li class="flex gap-4">
-                <span class="step-num" aria-hidden="true">2</span>
-                <div>
-                  <h3 class="text-body font-semibold">Rambly organizes it</h3>
-                  <p class="mt-1 text-small stage-muted">You get back what you said, cleaned up and in a sensible order, with the to-dos and dates pulled out.</p>
-                </div>
-              </li>
-              <li class="flex gap-4">
-                <span class="step-num" aria-hidden="true">3</span>
-                <div>
-                  <h3 class="text-body font-semibold">Edit and keep going</h3>
-                  <p class="mt-1 text-small stage-muted">Paste it into your draft and shape it from there. Editing a page is easier than facing a blank one.</p>
-                </div>
-              </li>
-            </ol>
+            <div class="phone-steps">
+              <div class="phone-step is-active" data-phone-step>
+                <h3 class="text-lead font-semibold">Talk</h3>
+                <p class="mt-2 text-body text-muted">Tap record and talk through the section you're stuck on, messy as it comes out.</p>
+              </div>
+              <div class="phone-step" data-phone-step>
+                <h3 class="text-lead font-semibold">Rambly organizes it</h3>
+                <p class="mt-2 text-body text-muted">You get back what you said, cleaned up and in a sensible order, with the to-dos and dates pulled out.</p>
+              </div>
+              <div class="phone-step" data-phone-step>
+                <h3 class="text-lead font-semibold">Edit and keep going</h3>
+                <p class="mt-2 text-body text-muted">Copy it into your draft and shape it from there. Editing a page is easier than facing a blank one.</p>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
-
-      <!-- Reassurance cards -->
-      <section class="px-4 py-24 sm:px-6" aria-label="What to expect">
-        <div class="mx-auto grid max-w-5xl gap-4 md:grid-cols-3">
-          <article class="rounded-ui border border-line bg-surface p-6">
-            <h3 class="flex items-center gap-2 text-body font-semibold">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.29 2.614a1 1 0 0 0-1.58-1.228L6.407 9.492l-3.199-3.2a1 1 0 1 0-1.414 1.415l4 4a1 1 0 0 0 1.496-.093l7-9ZM1 14a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H1Z" /></svg>
-              Your words, not AI's
-            </h3>
-            <p class="mt-2 text-small text-muted">Rambly keeps your ideas and the way you say them. It takes out the ums, smooths the flow and puts things in order. You choose how much it edits.</p>
-          </article>
-          <article class="rounded-ui border border-line bg-surface p-6">
-            <h3 class="flex items-center gap-2 text-body font-semibold">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4Zm2-4a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4V4a4 4 0 0 0-4-4H4Zm1 10a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2H5Z" /></svg>
-              Your recordings
-            </h3>
-            <p class="mt-2 text-small text-muted">We'll publish Rambly's privacy policy for recordings before anyone gets access. The waitlist only stores your email and the answers you choose to give.</p>
-          </article>
-          <article class="rounded-ui border border-line bg-surface p-6">
-            <h3 class="flex items-center gap-2 text-body font-semibold">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9 1a1 1 0 1 0-2 0v6a1 1 0 0 0 2 0V1ZM4.572 3.08a1 1 0 0 0-1.144-1.64A7.987 7.987 0 0 0 0 8a8 8 0 0 0 16 0c0-2.72-1.36-5.117-3.428-6.56a1 1 0 1 0-1.144 1.64A5.987 5.987 0 0 1 14 8 6 6 0 1 1 2 8a5.987 5.987 0 0 1 2.572-4.92Z" /></svg>
-              Nothing to set up
-            </h3>
-            <p class="mt-2 text-small text-muted">Just talk the way you'd explain your work to a friend. No outline, no special commands, no training the software first.</p>
-          </article>
+          <div class="phone-scene">
+            <div class="phone" data-phone>
+              <div class="phone-edge"></div>
+              <div class="phone-body">
+                <div class="phone-screen">
+                  <video muted loop playsinline preload="metadata" poster="/video/rambly-screen-poster.jpg" data-phone-video
+                    aria-label="Demo of the Rambly app: pick what you're writing, record a messy ramble, and get back a note, to-dos, a calendar event and the transcript."
+                    src="/video/rambly-screen.mp4"></video>
+                </div>
+                <span class="phone-island" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="phone-shadow" aria-hidden="true"></div>
+            <button type="button" data-phone-toggle class="phone-toggle" aria-label="Play the demo">
+              <svg data-icon-play width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+              <svg data-icon-pause hidden width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+            </button>
+          </div>
         </div>
       </section>
 
       <!-- Why talking works -->
-      <section class="px-4 pb-24 sm:px-6" aria-labelledby="why-title">
+      <section class="px-4 pt-24 pb-24 sm:px-6" aria-labelledby="why-title">
         <div class="mx-auto max-w-2xl text-center">
           <h2 id="why-title" class="text-title font-semibold tracking-tight">Why talking works</h2>
           <p class="mt-4 text-lead">Researchers have studied dictating first drafts, known as the <em>mind-to-paper method</em>, for over a decade.</p>

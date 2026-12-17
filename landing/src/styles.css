@@ -166,51 +166,189 @@
 }
 .stage-input::placeholder { color: var(--stage-muted); }
 
-.step-num {
-  display: flex;
-  flex: none;
+/* ---------- The turning phone (src/phone.ts) ----------
+   A tall section with a sticky stage. phone.ts writes --p (0 to 1) as you
+   scroll through it and the phone's angle comes from --p. The app demo on its
+   screen plays on its own. Same page background, no panel. */
+.phone-act {
+  position: relative;
+  height: 320vh;
+  overflow-x: clip;
+}
+.phone-sticky {
+  --p: 0;
+  position: sticky;
+  top: 0;
+  display: grid;
+  height: 100vh;
+  height: 100svh;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 80px var(--spacing-4) var(--spacing-4);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--spacing-6);
   align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--stage-line);
-  border-radius: var(--radius-full);
-  font-family: var(--font-mono);
-  font-size: var(--text-small);
+}
+@media (min-width: 1024px) {
+  .phone-sticky {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: var(--spacing-12);
+    padding-top: 88px;
+    padding-bottom: var(--spacing-4);
+  }
+}
+.phone-copy { max-width: 28rem; }
+.phone-steps {
+  display: grid;
+  margin-top: var(--spacing-6);
+}
+/* All three steps share one cell and cross-fade, so the copy never jumps. */
+.phone-step {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.phone-step.is-active {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 1023px) {
+  .phone-sticky { grid-template-rows: minmax(0, 1fr) auto; }
+  .phone-copy { order: 2; margin: 0 auto; text-align: center; }
+  .phone-copy h2 { font-size: var(--text-lead); }
+  .phone-steps { margin-top: var(--spacing-2); }
+  .phone-step p { font-size: var(--text-small); }
 }
 
-/* The launch video: a vertical clip framed like a phone screen. */
-.demo-video {
+.phone-scene {
   position: relative;
-  width: min(100%, 300px);
-  aspect-ratio: 9 / 16;
-  overflow: hidden;
-  border: 1px solid var(--stage-line);
-  border-radius: 28px;
-  background: #0A0A0A;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 0;
+  perspective: 1400px;
 }
-.demo-video video {
-  display: block;
+.phone {
+  --turn: calc((var(--p) - 0.5) * 2); /* -1 at the start, 0 halfway, 1 at the end */
+  position: relative;
+  height: min(94%, 780px);
+  aspect-ratio: 9 / 19.5;
+  transform-style: preserve-3d;
+  transform:
+    translateY(calc(var(--turn) * -10px))
+    rotateX(calc(10deg - var(--p) * 14deg))
+    rotateY(calc(var(--turn) * 34deg))
+    rotateZ(calc(var(--turn) * -4deg));
+  will-change: transform;
+}
+.phone-body,
+.phone-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 15% / 7%;
+}
+.phone-body {
+  padding: 3.4%;
+  background: #0A0A0A;
+  box-shadow:
+    inset 0 0 0 1.5px #3A3A3A,
+    inset 0 0 0 4px #0A0A0A,
+    inset 0 0 0 5px #262626;
+}
+/* A second slab set back in depth gives the phone its thickness as it turns. */
+.phone-edge {
+  background: linear-gradient(90deg, #1F1F1F, #4A4A4A 50%, #1F1F1F);
+  transform: translateZ(-14px);
+}
+.phone-screen {
+  position: relative;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  overflow: hidden;
+  border-radius: 12.5% / 5.8%;
+  background: #FFFFFF;
 }
-.demo-video-toggle {
+.phone-screen video {
   position: absolute;
-  right: var(--spacing-3);
-  bottom: var(--spacing-3);
+  inset: 7% 3% 2%;
+  width: 94%;
+  height: 91%;
+  object-fit: contain;
+  object-position: top center;
+}
+/* Light sliding across the glass as the phone turns. */
+.phone-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.35) 45%, transparent 60%);
+  transform: translateX(calc(var(--turn) * -60%));
+  opacity: calc(0.15 + (1 - var(--turn) * var(--turn)) * 0.35);
+  mix-blend-mode: soft-light;
+}
+.phone-island {
+  position: absolute;
+  top: 4.6%;
+  left: 50%;
+  width: 30%;
+  height: 3.6%;
+  border-radius: 9999px;
+  background: #0A0A0A;
+  transform: translateX(-50%);
+}
+.phone-toggle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 44px;
   height: 44px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-full);
-  background: rgba(10, 10, 10, 0.6);
-  color: #FFFFFF;
-  backdrop-filter: blur(6px);
+  background: var(--color-surface);
+  color: var(--color-ink);
   cursor: pointer;
+}
+.phone-shadow {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  width: min(60%, 260px);
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(10, 10, 10, 0.22), transparent);
+  transform: translateX(calc(-50% + var(--turn) * 18px)) scaleX(calc(1 - var(--turn) * var(--turn) * 0.25));
+  filter: blur(4px);
+}
+@media (prefers-color-scheme: dark) {
+  .phone-body { box-shadow: inset 0 0 0 1.5px #5A5A5A, inset 0 0 0 4px #0A0A0A, inset 0 0 0 5px #333; }
+  .phone-toggle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.phone-shadow { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), transparent); }
+}
+/* Reduced motion: the phone faces you and stays still, and the demo waits for play. */
+@media (prefers-reduced-motion: reduce) {
+  .phone { transform: none; }
+  .phone-screen::after { display: none; }
 }
 
 /* FAQ: native details with a plus that turns into a minus. */

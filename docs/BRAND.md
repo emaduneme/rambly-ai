@@ -160,7 +160,7 @@ Current lines:
 - Springs with a tiny overshoot at most. No bouncy easing.
 - Content swaps with a short fade and blur, never a hard cut.
 - Respect `prefers-reduced-motion`: stop loops and show a still, meaningful frame.
-- The waitlist page's product demo is the launch video (`landing/public/video/rambly-launch.mp4`); see `landing/CLAUDE.md`.
+- The waitlist page's product demo is the turning phone with the app demo (`landing/src/phone.ts`); see `landing/CLAUDE.md`.
 
 ---
 

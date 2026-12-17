@@ -8,18 +8,17 @@ Cruip-style layout in Rambly's black, white and Mauve, top to bottom:
 
 1. Floating header: logo tile + "Rambly", and a black "Join the waitlist" button that jumps to the form.
 2. Hero, centred: "Your first draft is already in your **head.**" (the last word is Mauve), "Say it. Rambly writes it down.", the email form and the founding-member line.
-3. Dark stage: the three steps (Talk, Rambly organizes it, Edit and keep going) beside the launch video (`public/video/rambly-launch.mp4`, phone that turns while the app plays). `src/video.ts` plays it muted and looped while on screen, with a play/pause button; reduced-motion users see the poster until they press play.
-4. Three cards: Your words, not AI's / Your recordings / Nothing to set up.
-5. Why talking works (mind-to-paper study link).
-6. FAQ (native `details`).
-7. Closing call to action on the dark stage, with a second signup form.
-8. Footer: Privacy link, contact email (rearguardonline@gmail.com), "© 2026 Emmanuel Maduneme", and the big faint "Rambly" wordmark.
+3. The turning phone (`src/phone.ts`), on the page background: a 320vh section with a sticky stage. As you scroll, the 3D CSS phone turns (angle from `--p`) and the three steps (Talk, Rambly organizes it, Edit and keep going) cross-fade beside it. The app demo (`public/video/rambly-screen.mp4`) plays on the phone's screen on its own, muted and looped while on screen, with a play/pause button. Reduced motion: the phone faces front and the demo waits for play.
+4. Why talking works (mind-to-paper study link).
+5. FAQ (native `details`).
+6. Closing call to action on the dark stage, with a second signup form.
+7. Footer: Privacy link, contact email (rearguardonline@gmail.com), "© 2026 Emmanuel Maduneme", and the big faint "Rambly" wordmark.
 
 The page follows the device's light or dark setting. Dark colours are in `src/styles.css` and `docs/BRAND.md`.
 
 After signup, the hero form is replaced by the optional step 2 panel ("Optional: two taps") with role and use-case chips.
 
-The video source is `Documents/Awesome_videos_Opus/projects/rambly-demo/rambly-launch.mp4`, re-encoded at 720px wide without sound. Re-export it the same way if the video changes.
+The phone's screen video is cut from `Documents/Awesome_videos_Opus/projects/rambly-demo/rambly-walkthrough.mp4`: first 30.4s, `crop=656:1300:212:278`, scaled to 480px wide, no sound. Re-export it the same way if the walkthrough changes. The scroll pattern follows Nate Herk's Scrollcraft skill (`Documents/scroll-craft`), without its engine.
 
 ## Design tokens
 
@@ -43,13 +42,13 @@ Mauve appears in exactly these places. Do not add more without asking:
 - The last word of the headline (`text-accent`).
 - Selected step-2 chips (`.choice:has(:checked)`).
 - Focus outline.
-- Inside the launch video (it is baked into the footage).
+- Inside the phone's demo video (it is baked into the footage).
 
 The hero glow and the footer wordmark are grey on purpose, not Mauve.
 
 ## Things the tests rely on
 
-`tests/form.test.ts` loads `index.html` and checks the form. Keep:
+`tests/form.test.ts` loads `index.html` and checks the form (`tests/phone.test.ts` covers the scroll maths). Keep:
 
 - `form[data-signup]` (the first one is the main form), `#email`, the hidden `website` honeypot field.
 - `[data-step2]`, `[data-step2-form]`, `[data-step2-status]`, `[data-step2-save]`, `[data-step2-skip]`, and a focusable `legend` (tabindex="-1") as the first legend in step 2.
