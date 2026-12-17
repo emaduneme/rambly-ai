@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/rambly-git-readme image.png" alt="Rambly" width="100%" />
+<img src="docs/brand/readme-banner.png" alt="Rambly: your first idea is already in your head." width="100%" />
 
 # Rambly
 
