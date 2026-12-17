@@ -124,6 +124,15 @@
   }
 }
 
+/* The header's Join button steps aside while a signup form is already on screen (src/headerCta.ts). */
+.header-cta {
+  transition: opacity 0.25s ease, visibility 0.25s;
+}
+.header-cta.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
 /* ---------- Page sections (Cruip-style layout in Rambly colours) ---------- */
 
 /* A soft grey wash behind the hero. No colour: Mauve stays on the accent list. */
@@ -349,6 +358,86 @@
 @media (prefers-reduced-motion: reduce) {
   .phone { transform: none; }
   .phone-screen::after { display: none; }
+}
+
+/* ---------- Why talking works: figures from Rosenberg et al. 2013 ----------
+   Ink for the dictated drafts, the muted line colour for the journals. No new hues. */
+.research-stats {
+  display: grid;
+  gap: var(--spacing-4);
+}
+@media (min-width: 640px) {
+  .research-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* No boxes: the numbers sit straight on the page. */
+.research-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--spacing-1);
+  text-align: center;
+}
+.research-stats dt {
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+.research-stats dd {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.research-chart {
+  max-width: 36rem;
+  margin-inline: auto;
+}
+.research-chart table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.research-chart tr + tr th,
+.research-chart tr + tr td { padding-top: var(--spacing-3); }
+.research-chart th {
+  width: 7.5rem;
+  padding-right: var(--spacing-4);
+  font-size: var(--text-small);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--color-muted);
+}
+.research-chart .is-ours th { color: var(--color-ink); font-weight: 600; }
+.research-chart td {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+/* The axis runs 0 to 50 (the paper's scale), so --v / 50 is the bar's share. */
+.research-chart .bar {
+  display: block;
+  height: 20px;
+  width: calc(var(--v) / 50 * (100% - 5.5rem));
+  border-radius: 0 4px 4px 0;
+  background: var(--color-line);
+}
+.research-chart .is-ours .bar { background: var(--color-ink); }
+.research-chart .val {
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .research-chart tr { display: block; }
+  .research-chart th { display: block; width: auto; padding: 0 0 var(--spacing-1); }
+  .research-chart tr + tr th { padding-top: var(--spacing-3); }
+  .research-chart tr + tr td { padding-top: 0; }
+}
+.research-cite {
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--color-muted);
 }
 
 /* FAQ: native details with a plus that turns into a minus. */

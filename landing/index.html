@@ -35,7 +35,7 @@
           </span>
           <span class="text-lead font-bold tracking-tight">Rambly</span>
         </a>
-        <a href="#signup" class="inline-flex min-h-10 items-center rounded-ui bg-ink px-4 text-small font-semibold text-bg transition-opacity hover:opacity-90">Join the waitlist</a>
+        <a href="#signup" data-header-cta class="header-cta inline-flex min-h-10 items-center rounded-ui bg-ink px-4 text-small font-semibold text-bg hover:opacity-90">Join the waitlist</a>
       </div>
     </header>
 
@@ -138,13 +138,45 @@
         </div>
       </section>
 
-      <!-- Why talking works -->
+      <!-- Why talking works: numbers from Rosenberg et al. 2013 (docs/research/Mindtopaper.pdf, kept out of git) -->
       <section class="px-4 pt-24 pb-24 sm:px-6" aria-labelledby="why-title">
-        <div class="mx-auto max-w-2xl text-center">
-          <h2 id="why-title" class="text-title font-semibold tracking-tight">Why talking works</h2>
-          <p class="mt-4 text-lead">Researchers have studied dictating first drafts, known as the <em>mind-to-paper method</em>, for over a decade.</p>
-          <p class="mt-4 text-body text-muted">You outline, then say the draft out loud. In one study, even junior researchers produced good first drafts this way.
-            <a class="font-semibold text-ink underline underline-offset-4" href="https://research.regionh.dk/en/publications/mind-to-paper-is-an-effective-method-for-scientific-writing/">Read the study</a></p>
+        <div class="mx-auto max-w-3xl">
+          <div class="mx-auto max-w-2xl text-center">
+            <h2 id="why-title" class="text-title font-semibold tracking-tight">Why talking works</h2>
+            <p class="mt-4 text-lead">Outline, then say your draft out loud. Researchers call it the <em>mind-to-paper method</em>, and it works.</p>
+          </div>
+
+          <dl class="research-stats mt-12">
+            <div>
+              <dt>researchers wrote a full draft in one day</dt>
+              <dd>12 of 12</dd>
+            </div>
+            <div>
+              <dt>to talk through a first draft</dt>
+              <dd>About 4 hours</dd>
+            </div>
+          </dl>
+
+          <figure class="research-chart mt-12">
+            <figcaption>
+              <span class="text-body font-semibold">Easier to read than top medical journals</span>
+              <span class="mt-1 block text-small text-muted">Reading-ease score. Higher is easier.</span>
+            </figcaption>
+            <table class="mt-6">
+              <caption class="sr-only">Reading-ease scores. Higher is easier to read.</caption>
+              <thead class="sr-only"><tr><th scope="col">Source</th><th scope="col">Score</th></tr></thead>
+              <tbody>
+                <tr class="is-ours"><th scope="row">Spoken drafts</th><td><span class="bar" style="--v: 47"></span><span class="val">47</span></td></tr>
+                <tr><th scope="row">BMJ</th><td><span class="bar" style="--v: 31"></span><span class="val">about 31</span></td></tr>
+                <tr><th scope="row">JAMA</th><td><span class="bar" style="--v: 28"></span><span class="val">about 28</span></td></tr>
+              </tbody>
+            </table>
+          </figure>
+
+          <p class="research-cite mt-8">
+            Source: Rosenberg et al., <em>Danish Medical Journal</em>, 2013 (12 researchers, first drafts before editing; BMJ and JAMA scores estimated from the paper's chart).
+            <a class="font-semibold text-ink underline underline-offset-4" href="https://research.regionh.dk/en/publications/mind-to-paper-is-an-effective-method-for-scientific-writing/">Read the study</a>
+          </p>
         </div>
       </section>
 
