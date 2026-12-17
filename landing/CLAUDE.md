@@ -7,9 +7,9 @@ This folder is the Rambly waitlist site. It is a separate Vercel project (Root D
 Cruip-style layout in Rambly's black, white and Mauve, top to bottom:
 
 1. Floating header: logo tile + "Rambly", and a black "Join the waitlist" button that jumps to the form.
-2. Hero, centred: "Your first draft is already in your **head.**" (the last word is Mauve), "Say it. Rambly writes it down.", the email form and the founding-member line.
+2. Hero, centred: "Your first draft is already in your **head.**" (the last word is Mauve; the word after "Your first" switches between "idea" and "outline" every 5s, underlined in Mauve, and the slot eases to each word's width, `src/rotateWord.ts`), "Say it. Rambly writes it down.", the email form and the founding-member line.
 3. The turning phone (`src/phone.ts`), on the page background: a 320vh section with a sticky stage. As you scroll, the 3D CSS phone turns (angle from `--p`) and the three steps (Talk, Rambly organizes it, Edit and keep going) cross-fade beside it. The app demo (`public/video/rambly-screen.mp4`) plays on the phone's screen on its own, muted and looped while on screen, with a play/pause button. Reduced motion: the phone faces front and the demo waits for play.
-4. Why talking works (mind-to-paper study link).
+4. Why talking it through helps: two big plain claims with footnote numbers and a numbered source list below (Chi et al. 1994 on self-explanation; Masicampo & Baumeister 2011 on plan making). Rambly is for thinking ideas through, not drafting, so do not cite drafting studies such as mind-to-paper, and do not claim talking produces more ideas than writing (the one direct study found the opposite).
 5. FAQ (native `details`).
 6. Closing call to action on the dark stage, with a second signup form.
 7. Footer: Privacy link, contact email (rearguardonline@gmail.com), "© 2026 Emmanuel Maduneme", and the big faint "Rambly" wordmark.
@@ -40,6 +40,7 @@ Mauve appears in exactly these places. Do not add more without asking:
 
 - Submit buttons (`bg-accent`).
 - The last word of the headline (`text-accent`).
+- The underline under the rotating headline word (idea, outline).
 - Selected step-2 chips (`.choice:has(:checked)`).
 - Focus outline.
 - Inside the phone's demo video (it is baked into the footage).
