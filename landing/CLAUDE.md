@@ -4,20 +4,22 @@ This folder is the Rambly waitlist site. It is a separate Vercel project (Root D
 
 ## The page today
 
-One screen, top to bottom:
+Cruip-style layout in Rambly's black, white and Mauve, top to bottom:
 
-1. Header: logo tile + "Rambly".
-2. Headline: "Your first draft is already in your **head.**" (the last word is Mauve).
-3. Subtitle: "Say it. Rambly writes it down."
-4. Email field + "Get early access" button (Mauve).
-5. Interactive demo on the right (below the form on phones). See `DEMO.md`.
-6. Footer: Privacy link, contact email (rearguardonline@gmail.com), "© 2026 Emmanuel Maduneme".
+1. Floating header: logo tile + "Rambly", and a black "Join the waitlist" button that jumps to the form.
+2. Hero, centred: "Your first draft is already in your **head.**" (the last word is Mauve), "Say it. Rambly writes it down.", the email form and the founding-member line.
+3. Dark stage: the three steps (Talk, Rambly organizes it, Edit and keep going) beside the launch video (`public/video/rambly-launch.mp4`, phone that turns while the app plays). `src/video.ts` plays it muted and looped while on screen, with a play/pause button; reduced-motion users see the poster until they press play.
+4. Three cards: Your words, not AI's / Your recordings / Nothing to set up.
+5. Why talking works (mind-to-paper study link).
+6. FAQ (native `details`).
+7. Closing call to action on the dark stage, with a second signup form.
+8. Footer: Privacy link, contact email (rearguardonline@gmail.com), "© 2026 Emmanuel Maduneme", and the big faint "Rambly" wordmark.
 
-The page follows the device's light or dark setting. Dark colours are in `src/styles.css` and `docs/BRAND.md`. The demo stays light in both.
+The page follows the device's light or dark setting. Dark colours are in `src/styles.css` and `docs/BRAND.md`.
 
-After signup, the form is replaced by the optional step 2 panel ("Optional: two taps") with role and use-case chips.
+After signup, the hero form is replaced by the optional step 2 panel ("Optional: two taps") with role and use-case chips.
 
-Keep it this short. Emmanuel removed the objections, "why talking works", FAQ, repeat CTA and the three-step strip on purpose.
+The video source is `Documents/Awesome_videos_Opus/projects/rambly-demo/rambly-launch.mp4`, re-encoded at 720px wide without sound. Re-export it the same way if the video changes.
 
 ## Design tokens
 
@@ -26,7 +28,7 @@ All tokens live in `src/styles.css` inside `@theme`. Tailwind's default colours,
 | Kind | Tokens |
 |---|---|
 | Colour | `bg` `surface` `ink` `muted` `line` `accent` `accent-tint` `error` `white` `transparent` |
-| Spacing | `0` `1` (4px) `2` (8px) `4` (16px) `6` (24px) `12` (48px) `24` (96px) |
+| Spacing | `0` `1` (4px) `2` (8px) `3` (12px) `4` (16px) `6` (24px) `8` (32px) `10` (40px) `12` (48px) `16` (64px) `24` (96px) |
 | Radius | `rounded-ui` (12px), `rounded-full` |
 | Text | `text-small` `text-body` `text-lead` `text-title` `text-hero` |
 | Font | `font-sans` (Geist), `font-mono` (Geist Mono) |
@@ -41,7 +43,9 @@ Mauve appears in exactly these places. Do not add more without asking:
 - The last word of the headline (`text-accent`).
 - Selected step-2 chips (`.choice:has(:checked)`).
 - Focus outline.
-- Inside the demo: Record, Organize, the tab indicator, the ticked checkbox, the strike-through on filler words.
+- Inside the launch video (it is baked into the footage).
+
+The hero glow and the footer wordmark are grey on purpose, not Mauve.
 
 ## Things the tests rely on
 
@@ -52,7 +56,6 @@ Mauve appears in exactly these places. Do not add more without asking:
 - `[data-status]` inside each signup form.
 - Radio `name`/`value` pairs: `role` = masters, phd, faculty, staff_researcher, other. `use_case` = drafting, ideas, teaching, personal, other. Kit tags and fields depend on these values.
 
-`tests/demo.test.ts` checks the demo (spring maths, seamless loop, the state at each beat, accessible controls).
 
 ## Checks
 
@@ -60,7 +63,7 @@ Mauve appears in exactly these places. Do not add more without asking:
 npm test && npm run typecheck && npm run build
 ```
 
-Then look at the page at 1440×900 and 390×844. Open `/#demo=9` to freeze the demo on a known frame.
+Then look at the page at 1440×900 and 390×844.
 
 ## Deploy notes
 

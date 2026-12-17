@@ -11,7 +11,6 @@ Owner: Emmanuel Maduneme. He is named in every copyright line and on the privacy
 | `docs/BRAND.md` | Any change to UI, colour, type, logo, copy or the background |
 | `docs/HANDOFF-2026-11-rebrand.md` | You need context on the November 2026 rebrand and its open items |
 | `landing/CLAUDE.md` | Any work inside `landing/` |
-| `landing/DEMO.md` | Any change to the interactive demo (`landing/src/demo.ts`) |
 
 ## Two separate projects in one repo
 
@@ -34,7 +33,7 @@ They share no code. Each one deploys as its own Vercel project.
 ### Waitlist page (`landing/`)
 
 - `index.html` (home), `confirmed.html`, `privacy.html`.
-- `src/form.ts` (signup + optional step 2), `src/demo.ts` (interactive demo), `src/analytics.ts` (Umami), `src/utm.ts`.
+- `src/form.ts` (signup + optional step 2), `src/video.ts` (launch video player), `src/analytics.ts` (Umami), `src/utm.ts`.
 - `api/subscribe.ts` + `api/_lib/`: sends signups to Kit. Env vars are listed in `landing/README.md`.
 
 ## Commands

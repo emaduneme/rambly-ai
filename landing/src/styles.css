@@ -22,9 +22,13 @@
   --spacing-0: 0px;
   --spacing-1: 4px;
   --spacing-2: 8px;
+  --spacing-3: 12px;
   --spacing-4: 16px;
   --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
   --spacing-12: 48px;
+  --spacing-16: 64px;
   --spacing-24: 96px;
 
   --radius-*: initial;
@@ -120,211 +124,137 @@
   }
 }
 
-/* ---------- Interactive demo (src/demo.ts, spec in DEMO.md) ---------- */
-.demo-frame {
-  /* The demo is a light product screen in both schemes. */
-  --color-surface: #FFFFFF;
-  --color-ink: #0A0A0A;
-  --color-muted: #525252;
-  --color-line: #E5E5E5;
-  color-scheme: light;
+/* ---------- Page sections (Cruip-style layout in Rambly colours) ---------- */
+
+/* A soft grey wash behind the hero. No colour: Mauve stays on the accent list. */
+.hero-glow {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 520px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 70% at 50% 0%, var(--color-line), transparent 70%);
+  opacity: 0.7;
+}
+
+/* Dark stage: holds the demo video and the closing call to action.
+   Ink in light mode, a raised surface in dark mode. */
+.stage {
+  --stage-bg: var(--color-ink);
+  --stage-text: var(--color-bg);
+  --stage-muted: #A3A3A3;
+  --stage-line: rgba(255, 255, 255, 0.14);
+  background-color: var(--stage-bg);
+  color: var(--stage-text);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+@media (prefers-color-scheme: dark) {
+  .stage {
+    --stage-bg: #141414;
+    --stage-text: #FFFFFF;
+    border: 1px solid var(--color-line);
+  }
+}
+.stage-muted { color: var(--stage-muted); }
+.stage-input {
+  border-color: var(--stage-line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--stage-text);
+}
+.stage-input::placeholder { color: var(--stage-muted); }
+
+.step-num {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--stage-line);
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+}
+
+/* The launch video: a vertical clip framed like a phone screen. */
+.demo-video {
   position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 9 / 16;
   overflow: hidden;
-  border: 1px solid var(--color-line);
-  border-radius: 20px;
-  background: var(--color-stage);
+  border: 1px solid var(--stage-line);
+  border-radius: 28px;
+  background: #0A0A0A;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
-.demo-stage {
+.demo-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.demo-video-toggle {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 640px;
-  height: 440px;
-  transform-origin: 0 0;
-  cursor: pointer;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  color: var(--color-ink);
-}
-.demo-shape {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  overflow: hidden;
-  will-change: width, height, transform;
-}
-.demo-layer {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 560px;
-  height: 340px;
-  margin: -170px 0 0 -280px;
-}
-.demo-record,
-.demo-loader,
-.demo-toast {
+  right: var(--spacing-3);
+  bottom: var(--spacing-3);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  color: var(--color-white);
-  font-size: 15px;
-  font-weight: 600;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-full);
+  background: rgba(10, 10, 10, 0.6);
+  color: #FFFFFF;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
 }
-.demo-toast { font-weight: 500; font-size: 14px; }
-.demo-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  background: currentColor;
-}
-.demo-dot-accent { background: var(--color-accent); }
-.demo-card { padding: 20px; }
-.demo-row {
+
+/* FAQ: native details with a plus that turns into a minus. */
+.faq summary {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
-}
-.demo-rec { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
-.demo-timer { font-family: var(--font-mono); color: var(--color-muted); }
-.demo-wave {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  height: 32px;
-  margin-top: 14px;
-}
-.demo-wave i {
-  flex: 1;
-  border-radius: 2px;
-  background: var(--color-ink);
-}
-.demo-words {
-  margin-top: 18px;
-  line-height: 1.75;
-}
-.demo-words span {
-  position: relative;
-  display: inline-block;
-}
-.demo-words span::after {
-  content: "";
-  position: absolute;
-  left: -1px;
-  right: -1px;
-  top: 52%;
-  height: 1.5px;
-  background: var(--color-accent);
-  transform: scaleX(var(--strike, 0));
-  transform-origin: left center;
-}
-.demo-words span.is-filler { color: #A3A3A3; }
-.demo-btn {
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-  display: inline-flex;
-  align-items: center;
-  height: 34px;
-  padding: 0 14px;
-  border-radius: 8px;
-  color: var(--color-white);
-  font-size: 12px;
+  gap: var(--spacing-4);
+  min-height: var(--spacing-12);
+  padding: var(--spacing-4) 0;
+  font-size: var(--text-body);
   font-weight: 600;
+  list-style: none;
+  cursor: pointer;
 }
-.demo-btn-accent { background: var(--color-accent); }
-.demo-btn-ink { background: var(--color-ink); }
-.demo-spinner {
-  width: 26px;
-  height: 26px;
-  border: 2.5px solid rgba(255, 255, 255, 0.25);
-  border-top-color: var(--color-white);
-  border-radius: 9999px;
-}
-.demo-tabs {
-  position: relative;
-  height: 32px;
-  margin: 0 -20px;
-  border-bottom: 1px solid var(--color-line);
-}
-.demo-tabs span {
-  position: absolute;
-  top: 6px;
-  text-align: center;
-  font-size: 12px;
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-weight: 400;
   color: var(--color-muted);
 }
-.demo-tabs span.is-active { color: var(--color-ink); font-weight: 600; }
-.demo-indicator {
-  position: absolute;
-  bottom: -1px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--color-accent);
-}
-.demo-pane {
-  position: absolute;
-  top: 70px;
-  left: 20px;
-  right: 20px;
-}
-.demo-skeleton { position: absolute; inset: 0 0 auto; display: grid; gap: 12px; }
-.demo-skeleton i {
-  display: block;
-  height: 9px;
-  border-radius: 9999px;
-  background: #E7E5E4;
-}
-.demo-title { font-size: 15px; font-weight: 600; }
-.demo-line { margin-top: 8px; padding-left: 14px; line-height: 1.6; }
-.demo-action {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 36px;
-  border-bottom: 1px solid var(--color-line);
-}
-.demo-box {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 14px;
-  height: 14px;
-  border: 1.5px solid #A3A3A3;
-  border-radius: 4px;
-}
-.demo-box svg { opacity: 0; }
-.demo-action.is-done .demo-box { border-color: var(--color-accent); background: var(--color-accent); }
-.demo-action.is-done .demo-box svg { opacity: 1; }
-.demo-action-text { flex: 1; position: relative; }
-.demo-action.is-done .demo-action-text { color: var(--color-muted); text-decoration: line-through; }
-.demo-due { font-family: var(--font-mono); font-size: 11px; color: var(--color-muted); }
-.demo-cursor {
-  position: absolute;
-  top: 0;
-  left: 0;
-  transform-origin: 2px 2px;
-  pointer-events: none;
-}
-.demo-controls {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-4);
-  margin-top: var(--spacing-2);
-}
-.demo-play {
-  min-height: var(--spacing-12);
-  padding: 0 var(--spacing-4);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-full);
-  background: var(--color-surface);
+.faq[open] summary::after { content: "\2212"; }
+.faq p {
+  padding-bottom: var(--spacing-4);
   font-size: var(--text-small);
-  font-weight: 600;
-  cursor: pointer;
+  color: var(--color-muted);
 }
-.demo-scrub {
-  flex: 1;
-  accent-color: var(--color-ink);
+
+/* The big faint "Rambly" wordmark at the bottom of the page. */
+.wordmark {
+  margin: -48px 0 0;
+  height: 0.62em;
+  overflow: hidden;
+  font-size: clamp(120px, 26vw, 348px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  background: linear-gradient(to bottom, var(--color-line), transparent 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
