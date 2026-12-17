@@ -35,3 +35,6 @@ elevated_plan.md
 
 # Claude Code
 .claude/
+
+# Research papers: copyrighted, kept local only
+docs/research/

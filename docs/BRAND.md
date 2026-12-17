@@ -160,7 +160,7 @@ Current lines:
 - Springs with a tiny overshoot at most. No bouncy easing.
 - Content swaps with a short fade and blur, never a hard cut.
 - Respect `prefers-reduced-motion`: stop loops and show a still, meaningful frame.
-- Full rules for the product demo: `landing/DEMO.md`.
+- The waitlist page's product demo is the turning phone with the app demo (`landing/src/phone.ts`); see `landing/CLAUDE.md`.
 
 ---
 

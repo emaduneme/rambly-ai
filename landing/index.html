@@ -18,46 +18,55 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   </head>
-  <body class="min-h-screen text-ink">
-    <a href="#signup" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-surface focus:p-2 focus:rounded-ui">Skip to signup</a>
+  <body class="min-h-screen overflow-x-hidden text-ink">
+    <a href="#signup" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-surface focus:p-2 focus:rounded-ui">Skip to signup</a>
 
-    <header class="mx-auto flex max-w-5xl items-center px-4 pt-4 sm:px-6 sm:pt-6">
-      <a href="/" class="flex min-h-12 items-center gap-2 rounded-ui" aria-label="Rambly home">
-        <span class="flex size-[36px] items-center justify-center rounded-ui bg-ink text-bg" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round">
-            <path d="M44 72 C66 36 98 36 120 72 S174 108 196 72 C202 62 207 56 212 52" />
-            <path d="M44 132 H212" />
-            <path d="M44 180 H212" />
-            <path d="M44 228 H140" />
-          </svg>
-        </span>
-        <span class="text-lead font-bold tracking-tight">Rambly</span>
-      </a>
+    <!-- Floating header -->
+    <header class="fixed inset-x-0 top-2 z-30 px-4 sm:top-4 sm:px-6">
+      <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-ui border border-line bg-surface/90 py-1 pr-2 pl-3 shadow-sm backdrop-blur">
+        <a href="/" class="flex min-h-12 items-center gap-2 rounded-ui" aria-label="Rambly home">
+          <span class="flex size-[32px] items-center justify-center rounded-ui bg-ink text-bg" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round">
+              <path d="M44 72 C66 36 98 36 120 72 S174 108 196 72 C202 62 207 56 212 52" />
+              <path d="M44 132 H212" />
+              <path d="M44 180 H212" />
+              <path d="M44 228 H140" />
+            </svg>
+          </span>
+          <span class="text-lead font-bold tracking-tight">Rambly</span>
+        </a>
+        <a href="#signup" data-header-cta class="header-cta inline-flex min-h-10 items-center rounded-ui bg-ink px-4 text-small font-semibold text-bg hover:opacity-90">Join the waitlist</a>
+      </div>
     </header>
 
     <main>
-      <!-- One screen: text and form left, demo right (below on phones). -->
-      <section class="mx-auto grid max-w-5xl gap-12 px-4 pt-12 pb-24 sm:px-6 sm:pt-24 lg:grid-cols-[1fr_1fr] lg:items-center" aria-labelledby="headline">
-        <div>
-          <h1 id="headline" class="text-hero font-semibold tracking-tight">Your first draft is already in your <span class="text-accent">head.</span></h1>
-          <p class="mt-4 text-lead text-muted">Say it. Rambly writes it down.</p>
+      <!-- Hero -->
+      <section class="relative px-4 pt-24 pb-12 sm:px-6 sm:pt-[160px] sm:pb-16" aria-labelledby="headline">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="mx-auto max-w-3xl text-center">
+          <h1 id="headline" class="text-hero font-semibold tracking-tight">
+            <span class="sr-only">Your first idea is already in your head.</span>
+            <span aria-hidden="true">Your first <span class="rotate-word" data-rotate><span class="is-active">idea</span><span>outline</span></span> is<br /> already in your <span class="text-accent">head.</span></span>
+          </h1>
+          <p class="mx-auto mt-4 max-w-xl text-lead text-muted">Say it. Rambly writes it down.</p>
 
-          <div id="signup" class="mt-6">
-            <form data-signup novalidate class="max-w-md">
+          <div id="signup" class="mx-auto mt-8 max-w-md scroll-mt-24">
+            <form data-signup novalidate>
               <label for="email" class="sr-only">Your email</label>
               <div class="flex flex-col gap-2 sm:flex-row">
                 <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required
                   class="min-h-12 w-full rounded-ui border border-line bg-surface px-4 text-body placeholder:text-muted" placeholder="you@email.com" />
                 <button type="submit"
-                  class="min-h-12 w-full shrink-0 rounded-ui bg-accent px-6 text-body font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-70 sm:w-auto">Get early access</button>
+                  class="min-h-12 w-full shrink-0 rounded-ui bg-accent px-6 text-body font-semibold text-white shadow-sm transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-70 sm:w-auto">Get early access</button>
               </div>
               <div class="absolute -left-[9999px]" aria-hidden="true">
                 <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
               </div>
+              <p class="mt-3 text-small text-muted">Join the waitlist for early access and a founding member price.</p>
               <p data-status role="status" aria-live="polite" class="mt-2 text-small font-semibold empty:hidden"></p>
             </form>
 
-            <section data-step2 hidden class="max-w-md rounded-ui border border-line bg-surface p-6" aria-labelledby="step2-title">
+            <section data-step2 hidden class="rounded-ui border border-line bg-surface p-6 text-left shadow-sm" aria-labelledby="step2-title">
               <p data-step2-status role="status" aria-live="polite" class="mb-4 text-body font-semibold empty:hidden"></p>
               <h2 id="step2-title" class="text-lead font-semibold">Optional: two taps</h2>
               <form data-step2-form class="mt-4">
@@ -89,17 +98,128 @@
             </section>
           </div>
         </div>
+      </section>
 
-        <div data-demo></div>
+      <!-- How it works: the phone turns as you scroll while the app demo plays on its screen (src/phone.ts) -->
+      <section class="phone-act" data-phone-act aria-labelledby="how-title">
+        <div class="phone-sticky">
+          <div class="phone-copy">
+            <h2 id="how-title" class="text-title font-semibold tracking-tight">Talk it through. Get your own words back.</h2>
+            <div class="phone-steps">
+              <div class="phone-step is-active" data-phone-step>
+                <h3 class="text-lead font-semibold">Talk</h3>
+                <p class="mt-2 text-body text-muted">Tap record and talk through whatever is on your mind, messy as it comes out.</p>
+              </div>
+              <div class="phone-step" data-phone-step>
+                <h3 class="text-lead font-semibold">Rambly organizes it</h3>
+                <p class="mt-2 text-body text-muted">You get back what you said, cleaned up and in a sensible order, with the to-dos and dates pulled out.</p>
+              </div>
+              <div class="phone-step" data-phone-step>
+                <h3 class="text-lead font-semibold">Take it from there</h3>
+                <p class="mt-2 text-body text-muted">Copy the note, the to-dos or the start of a draft into wherever you work. Building on your own words beats a blank page.</p>
+              </div>
+            </div>
+          </div>
+          <div class="phone-scene">
+            <div class="phone" data-phone>
+              <div class="phone-edge"></div>
+              <div class="phone-body">
+                <div class="phone-screen">
+                  <video muted loop playsinline preload="metadata" poster="/video/rambly-screen-poster.jpg" data-phone-video
+                    aria-label="Demo of the Rambly app: pick what you're writing, record a messy ramble, and get back a note, to-dos, a calendar event and the transcript."
+                    src="/video/rambly-screen.mp4"></video>
+                </div>
+                <span class="phone-island" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="phone-shadow" aria-hidden="true"></div>
+            <button type="button" data-phone-toggle class="phone-toggle" aria-label="Play the demo">
+              <svg data-icon-play width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+              <svg data-icon-pause hidden width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why talking it through helps. Two findings, both checked against the papers' abstracts:
+           Chi et al. 1994 (self-explanation) and Masicampo & Baumeister 2011 (plan making). -->
+      <section class="px-4 pt-24 pb-24 sm:px-6" aria-labelledby="why-title">
+        <div class="mx-auto max-w-3xl">
+          <h2 id="why-title" class="text-center text-title font-semibold tracking-tight">Why talking it through helps</h2>
+
+          <div class="research-findings mt-12">
+            <div>
+              <h3 class="research-claim">Explaining an idea helps you understand it.<sup><a href="#source-1" aria-label="Source 1">1</a></sup></h3>
+              <p class="mt-3 text-body text-muted">Students who explained a text to themselves as they read understood it better than students who read it twice.</p>
+            </div>
+            <div>
+              <h3 class="research-claim">Getting loose ends out of your head clears it.<sup><a href="#source-2" aria-label="Source 2">2</a></sup></h3>
+              <p class="mt-3 text-body text-muted">People who made a plan for their unfinished tasks were less distracted by them during their next task.</p>
+            </div>
+          </div>
+
+          <ol class="research-sources mt-16">
+            <li id="source-1">Chi, de Leeuw, Chiu &amp; LaVancher (1994). Eliciting self-explanations improves understanding. <em>Cognitive Science</em>, 18, 439&ndash;477. <a href="https://doi.org/10.1207/s15516709cog1803_3">doi.org/10.1207/s15516709cog1803_3</a></li>
+            <li id="source-2">Masicampo &amp; Baumeister (2011). Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals. <em>Journal of Personality and Social Psychology</em>, 101(4), 667&ndash;683. <a href="https://doi.org/10.1037/a0024192">doi.org/10.1037/a0024192</a></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="px-4 pb-24 sm:px-6" aria-labelledby="faq-title">
+        <div class="mx-auto max-w-2xl">
+          <h2 id="faq-title" class="text-center text-title font-semibold tracking-tight">Questions</h2>
+          <div class="mt-8 divide-y divide-line border-y border-line">
+            <details class="faq">
+              <summary>How much does it cost?</summary>
+              <p>It's free during early access. People on the waitlist get a founding member price when Rambly launches.</p>
+            </details>
+            <details class="faq">
+              <summary>What happens to my recordings?</summary>
+              <p>We'll publish Rambly's privacy policy for recordings before anyone gets access. For now, the waitlist only stores your email and the answers you choose to give. <a href="/privacy" class="underline underline-offset-4">Waitlist privacy</a></p>
+            </details>
+            <details class="faq">
+              <summary>Is this an AI writing tool?</summary>
+              <p>Not in the "write my paper" sense. Rambly works only with what you say. It cleans up and organizes your words; the ideas and the argument stay yours.</p>
+            </details>
+            <details class="faq">
+              <summary>What can I use it on?</summary>
+              <p>Rambly runs in your web browser, on your phone or your computer.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing call to action -->
+      <section class="px-4 sm:px-6" aria-labelledby="cta-title">
+        <div class="stage mx-auto max-w-5xl rounded-[24px] px-6 py-12 text-center sm:px-12 sm:py-16">
+          <h2 id="cta-title" class="text-title font-semibold tracking-tight">Ready to get unstuck?</h2>
+          <p class="mt-2 text-body stage-muted">Join the waitlist for early access and a founding member price.</p>
+          <form data-signup novalidate class="mx-auto mt-6 max-w-md">
+            <label for="email-bottom" class="sr-only">Your email</label>
+            <div class="flex flex-col gap-2 sm:flex-row">
+              <input id="email-bottom" name="email" type="email" autocomplete="email" inputmode="email" required
+                class="stage-input min-h-12 w-full rounded-ui border px-4 text-body" placeholder="you@email.com" />
+              <button type="submit"
+                class="min-h-12 w-full shrink-0 rounded-ui bg-accent px-6 text-body font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-70 sm:w-auto">Get early access</button>
+            </div>
+            <div class="absolute -left-[9999px]" aria-hidden="true">
+              <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+            </div>
+            <p data-status role="status" aria-live="polite" class="mt-2 text-small font-semibold empty:hidden"></p>
+          </form>
+        </div>
       </section>
     </main>
 
-    <footer class="border-t border-line">
-      <div class="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-12 text-small text-muted sm:flex-row sm:items-center sm:gap-6 sm:px-6">
+    <footer class="relative mt-24 overflow-hidden">
+      <div class="mx-auto flex max-w-5xl flex-col gap-2 border-t border-line px-4 py-12 text-small text-muted sm:flex-row sm:items-center sm:gap-6 sm:px-6">
         <a href="/privacy" class="inline-flex min-h-12 items-center underline underline-offset-4">Privacy</a>
         <span>Contact: <a href="mailto:rearguardonline@gmail.com" class="underline underline-offset-4">rearguardonline@gmail.com</a></span>
         <span>&copy; 2026 Emmanuel Maduneme</span>
       </div>
+      <!-- The big faint wordmark behind the bottom edge -->
+      <div class="wordmark" aria-hidden="true">Rambly</div>
     </footer>
 
     <script type="module" src="/src/main.ts"></script>

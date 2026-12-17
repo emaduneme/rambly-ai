@@ -22,9 +22,13 @@
   --spacing-0: 0px;
   --spacing-1: 4px;
   --spacing-2: 8px;
+  --spacing-3: 12px;
   --spacing-4: 16px;
   --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
   --spacing-12: 48px;
+  --spacing-16: 64px;
   --spacing-24: 96px;
 
   --radius-*: initial;
@@ -120,211 +124,350 @@
   }
 }
 
-/* ---------- Interactive demo (src/demo.ts, spec in DEMO.md) ---------- */
-.demo-frame {
-  /* The demo is a light product screen in both schemes. */
-  --color-surface: #FFFFFF;
-  --color-ink: #0A0A0A;
-  --color-muted: #525252;
-  --color-line: #E5E5E5;
-  color-scheme: light;
+/* The rotating word in the headline (src/rotateWord.ts). Both words sit in one grid
+   cell; the script eases the slot's width to the word on show, so there is no gap
+   and the rest of the line glides instead of jumping. */
+.rotate-word {
+  display: inline-grid;
+  justify-items: start;
+  transition: width 0.45s ease;
+}
+.rotate-word > span {
+  grid-area: 1 / 1;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  opacity: 0;
+  transform: translateY(0.2em);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.rotate-word > span.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+/* The header's Join button steps aside while a signup form is already on screen (src/headerCta.ts). */
+.header-cta {
+  transition: opacity 0.25s ease, visibility 0.25s;
+}
+.header-cta.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ---------- Page sections (Cruip-style layout in Rambly colours) ---------- */
+
+/* A soft grey wash behind the hero. No colour: Mauve stays on the accent list. */
+.hero-glow {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 520px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 70% at 50% 0%, var(--color-line), transparent 70%);
+  opacity: 0.7;
+}
+
+/* Dark stage: holds the demo video and the closing call to action.
+   Ink in light mode, a raised surface in dark mode. */
+.stage {
+  --stage-bg: var(--color-ink);
+  --stage-text: var(--color-bg);
+  --stage-muted: #A3A3A3;
+  --stage-line: rgba(255, 255, 255, 0.14);
+  background-color: var(--stage-bg);
+  color: var(--stage-text);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+@media (prefers-color-scheme: dark) {
+  .stage {
+    --stage-bg: #141414;
+    --stage-text: #FFFFFF;
+    border: 1px solid var(--color-line);
+  }
+}
+.stage-muted { color: var(--stage-muted); }
+.stage-input {
+  border-color: var(--stage-line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--stage-text);
+}
+.stage-input::placeholder { color: var(--stage-muted); }
+
+/* ---------- The turning phone (src/phone.ts) ----------
+   A tall section with a sticky stage. phone.ts writes --p (0 to 1) as you
+   scroll through it and the phone's angle comes from --p. The app demo on its
+   screen plays on its own. Same page background, no panel. */
+.phone-act {
   position: relative;
-  overflow: hidden;
-  border: 1px solid var(--color-line);
-  border-radius: 20px;
-  background: var(--color-stage);
+  height: 320vh;
+  overflow-x: clip;
 }
-.demo-stage {
-  position: absolute;
+.phone-sticky {
+  --p: 0;
+  position: sticky;
   top: 0;
-  left: 0;
-  width: 640px;
-  height: 440px;
-  transform-origin: 0 0;
-  cursor: pointer;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  color: var(--color-ink);
+  display: grid;
+  height: 100vh;
+  height: 100svh;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 80px var(--spacing-4) var(--spacing-4);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--spacing-6);
+  align-items: center;
 }
-.demo-shape {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  overflow: hidden;
-  will-change: width, height, transform;
+@media (min-width: 1024px) {
+  .phone-sticky {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: var(--spacing-12);
+    padding-top: 88px;
+    padding-bottom: var(--spacing-4);
+  }
 }
-.demo-layer {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 560px;
-  height: 340px;
-  margin: -170px 0 0 -280px;
+.phone-copy { max-width: 28rem; }
+.phone-steps {
+  display: grid;
+  margin-top: var(--spacing-6);
 }
-.demo-record,
-.demo-loader,
-.demo-toast {
+/* All three steps share one cell and cross-fade, so the copy never jumps. */
+.phone-step {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.phone-step.is-active {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 1023px) {
+  .phone-sticky { grid-template-rows: minmax(0, 1fr) auto; }
+  .phone-copy { order: 2; margin: 0 auto; text-align: center; }
+  .phone-copy h2 { font-size: var(--text-lead); }
+  .phone-steps { margin-top: var(--spacing-2); }
+  .phone-step p { font-size: var(--text-small); }
+}
+
+.phone-scene {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  color: var(--color-white);
-  font-size: 15px;
-  font-weight: 600;
+  height: 100%;
+  min-height: 0;
+  perspective: 1400px;
 }
-.demo-toast { font-weight: 500; font-size: 14px; }
-.demo-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  background: currentColor;
-}
-.demo-dot-accent { background: var(--color-accent); }
-.demo-card { padding: 20px; }
-.demo-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
-}
-.demo-rec { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
-.demo-timer { font-family: var(--font-mono); color: var(--color-muted); }
-.demo-wave {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  height: 32px;
-  margin-top: 14px;
-}
-.demo-wave i {
-  flex: 1;
-  border-radius: 2px;
-  background: var(--color-ink);
-}
-.demo-words {
-  margin-top: 18px;
-  line-height: 1.75;
-}
-.demo-words span {
+.phone {
+  --turn: calc((var(--p) - 0.5) * 2); /* -1 at the start, 0 halfway, 1 at the end */
   position: relative;
-  display: inline-block;
+  height: min(94%, 780px);
+  aspect-ratio: 9 / 19.5;
+  transform-style: preserve-3d;
+  transform:
+    translateY(calc(var(--turn) * -10px))
+    rotateX(calc(10deg - var(--p) * 14deg))
+    rotateY(calc(var(--turn) * 34deg))
+    rotateZ(calc(var(--turn) * -4deg));
+  will-change: transform;
 }
-.demo-words span::after {
+.phone-body,
+.phone-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 15% / 7%;
+}
+.phone-body {
+  padding: 3.4%;
+  background: #0A0A0A;
+  box-shadow:
+    inset 0 0 0 1.5px #3A3A3A,
+    inset 0 0 0 4px #0A0A0A,
+    inset 0 0 0 5px #262626;
+}
+/* A second slab set back in depth gives the phone its thickness as it turns. */
+.phone-edge {
+  background: linear-gradient(90deg, #1F1F1F, #4A4A4A 50%, #1F1F1F);
+  transform: translateZ(-14px);
+}
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12.5% / 5.8%;
+  background: #FFFFFF;
+}
+.phone-screen video {
+  position: absolute;
+  inset: 7% 3% 2%;
+  width: 94%;
+  height: 91%;
+  object-fit: contain;
+  object-position: top center;
+}
+/* Light sliding across the glass as the phone turns. */
+.phone-screen::after {
   content: "";
   position: absolute;
-  left: -1px;
-  right: -1px;
-  top: 52%;
-  height: 1.5px;
-  background: var(--color-accent);
-  transform: scaleX(var(--strike, 0));
-  transform-origin: left center;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.35) 45%, transparent 60%);
+  transform: translateX(calc(var(--turn) * -60%));
+  opacity: calc(0.15 + (1 - var(--turn) * var(--turn)) * 0.35);
+  mix-blend-mode: soft-light;
 }
-.demo-words span.is-filler { color: #A3A3A3; }
-.demo-btn {
+.phone-island {
   position: absolute;
-  right: 20px;
-  bottom: 20px;
-  display: inline-flex;
-  align-items: center;
-  height: 34px;
-  padding: 0 14px;
-  border-radius: 8px;
-  color: var(--color-white);
-  font-size: 12px;
-  font-weight: 600;
-}
-.demo-btn-accent { background: var(--color-accent); }
-.demo-btn-ink { background: var(--color-ink); }
-.demo-spinner {
-  width: 26px;
-  height: 26px;
-  border: 2.5px solid rgba(255, 255, 255, 0.25);
-  border-top-color: var(--color-white);
+  top: 4.6%;
+  left: 50%;
+  width: 30%;
+  height: 3.6%;
   border-radius: 9999px;
+  background: #0A0A0A;
+  transform: translateX(-50%);
 }
-.demo-tabs {
-  position: relative;
-  height: 32px;
-  margin: 0 -20px;
-  border-bottom: 1px solid var(--color-line);
-}
-.demo-tabs span {
+.phone-toggle {
   position: absolute;
-  top: 6px;
-  text-align: center;
-  font-size: 12px;
-  color: var(--color-muted);
-}
-.demo-tabs span.is-active { color: var(--color-ink); font-weight: 600; }
-.demo-indicator {
-  position: absolute;
-  bottom: -1px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--color-accent);
-}
-.demo-pane {
-  position: absolute;
-  top: 70px;
-  left: 20px;
-  right: 20px;
-}
-.demo-skeleton { position: absolute; inset: 0 0 auto; display: grid; gap: 12px; }
-.demo-skeleton i {
-  display: block;
-  height: 9px;
-  border-radius: 9999px;
-  background: #E7E5E4;
-}
-.demo-title { font-size: 15px; font-weight: 600; }
-.demo-line { margin-top: 8px; padding-left: 14px; line-height: 1.6; }
-.demo-action {
+  right: 0;
+  bottom: 0;
   display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 36px;
-  border-bottom: 1px solid var(--color-line);
-}
-.demo-box {
-  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 14px;
-  height: 14px;
-  border: 1.5px solid #A3A3A3;
-  border-radius: 4px;
-}
-.demo-box svg { opacity: 0; }
-.demo-action.is-done .demo-box { border-color: var(--color-accent); background: var(--color-accent); }
-.demo-action.is-done .demo-box svg { opacity: 1; }
-.demo-action-text { flex: 1; position: relative; }
-.demo-action.is-done .demo-action-text { color: var(--color-muted); text-decoration: line-through; }
-.demo-due { font-family: var(--font-mono); font-size: 11px; color: var(--color-muted); }
-.demo-cursor {
-  position: absolute;
-  top: 0;
-  left: 0;
-  transform-origin: 2px 2px;
-  pointer-events: none;
-}
-.demo-controls {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-4);
-  margin-top: var(--spacing-2);
-}
-.demo-play {
-  min-height: var(--spacing-12);
-  padding: 0 var(--spacing-4);
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-full);
   background: var(--color-surface);
-  font-size: var(--text-small);
-  font-weight: 600;
+  color: var(--color-ink);
   cursor: pointer;
 }
-.demo-scrub {
-  flex: 1;
-  accent-color: var(--color-ink);
+.phone-shadow {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  width: min(60%, 260px);
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(10, 10, 10, 0.22), transparent);
+  transform: translateX(calc(-50% + var(--turn) * 18px)) scaleX(calc(1 - var(--turn) * var(--turn) * 0.25));
+  filter: blur(4px);
+}
+@media (prefers-color-scheme: dark) {
+  .phone-body { box-shadow: inset 0 0 0 1.5px #5A5A5A, inset 0 0 0 4px #0A0A0A, inset 0 0 0 5px #333; }
+  .phone-toggle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.phone-shadow { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), transparent); }
+}
+/* Reduced motion: the phone faces you and stays still, and the demo waits for play. */
+@media (prefers-reduced-motion: reduce) {
+  .phone { transform: none; }
+  .phone-screen::after { display: none; }
+}
+
+/* ---------- Why talking it through helps ----------
+   Big plain claims (Headspace) with small footnote numbers and a quiet numbered
+   source list underneath (Oura). */
+.research-findings {
+  display: grid;
+  gap: var(--spacing-12);
+}
+@media (min-width: 768px) {
+  .research-findings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.research-claim {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.research-claim sup {
+  font-size: 0.45em;
+  font-weight: 500;
+  margin-left: 0.15em;
+  vertical-align: super;
+}
+.research-claim sup a {
+  color: var(--color-muted);
+  text-decoration: none;
+}
+.research-claim sup a:hover { color: var(--color-ink); }
+.research-sources {
+  list-style: decimal;
+  padding-left: 1.25rem;
+  border-top: 1px solid var(--color-line);
+  padding-top: var(--spacing-4);
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+.research-sources li + li { margin-top: var(--spacing-2); }
+.research-sources a {
+  color: inherit;
+  text-decoration: none;
+  word-break: break-all;
+}
+.research-sources a:hover { text-decoration: underline; }
+
+/* FAQ: native details with a plus that turns into a minus. */
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  min-height: var(--spacing-12);
+  padding: var(--spacing-4) 0;
+  font-size: var(--text-body);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--color-muted);
+}
+.faq[open] summary::after { content: "\2212"; }
+.faq p {
+  padding-bottom: var(--spacing-4);
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+
+/* The big faint "Rambly" wordmark at the bottom of the page. */
+.wordmark {
+  margin: -48px 0 0;
+  height: 0.62em;
+  overflow: hidden;
+  font-size: clamp(120px, 26vw, 348px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  background: linear-gradient(to bottom, var(--color-line), transparent 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
