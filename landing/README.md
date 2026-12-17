@@ -39,7 +39,7 @@ Create a new Vercel project from this repo with **Root Directory** set to `landi
 ## Kit setup
 
 1. Create the waitlist form. Leave **Auto-confirm new subscribers** unchecked so double opt-in stays on.
-2. In the form's confirmation email settings, set the redirect after confirming to `https://<your domain>/confirmed`.
+2. In the form's confirmation email settings, set the redirect after confirming to `https://ramblyhq.com/confirmed`.
 3. Create these custom fields, with exactly these keys: `role`, `use_case`, `utm_source`, `utm_medium`, `utm_campaign`, `signup_date`.
 4. Create one tag per role (Grad student (master's), Grad student (PhD), Faculty, Staff or researcher, Other) and put their IDs in `KIT_ROLE_TAGS`.
 5. Rewrite the confirmation email so it also welcomes people in a few lines. Add your postal address to the email footer.
