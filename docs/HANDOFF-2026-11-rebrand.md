@@ -73,7 +73,7 @@ Ask Emmanuel before doing these. Do not guess.
 5. **Privacy reassurance.** The FAQ line about recordings was removed with the FAQ. Add one short line under the button if testers ask.
 6. **OG image.** `landing/index.html` points to `/og-image.png`, which does not exist yet. Make one in the new style (black, white, Mauve, logo, headline).
 7. **Logo files for other uses.** Only SVGs exist. Still needed: PNG sizes, `favicon.ico`, Apple touch icon, a wordmark lockup, social avatar.
-8. **README screenshot.** `public/rambly-git-readme image.png` still shows the old indigo look.
+8. **README screenshot.** Done: the README now uses `docs/brand/readme-banner.png` (same as the share image).
 9. **Trademark.** No trademark search was done on the mark or the name.
 10. ~~**Dark mode.**~~ Done for the waitlist page: follows the device (PR #3). The app has no dark variant yet.
 11. ~~**Push and PR.**~~ Done: merged in PR #3.

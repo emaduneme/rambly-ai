@@ -207,6 +207,10 @@
   height: 320vh;
   overflow-x: clip;
 }
+/* Phones: a shorter scroll through the turn, so it doesn't drag. */
+@media (max-width: 767px) {
+  .phone-act { height: 200vh; }
+}
 .phone-sticky {
   --p: 0;
   position: sticky;
@@ -332,6 +336,7 @@
   background: #0A0A0A;
   transform: translateX(-50%);
 }
+
 .phone-toggle {
   position: absolute;
   right: 0;
@@ -347,6 +352,7 @@
   color: var(--color-ink);
   cursor: pointer;
 }
+
 .phone-shadow {
   position: absolute;
   bottom: 4%;
@@ -360,21 +366,6 @@
 }
 @media (prefers-color-scheme: dark) {
   .phone-body { box-shadow: inset 0 0 0 1.5px #5A5A5A, inset 0 0 0 4px #0A0A0A, inset 0 0 0 5px #333; }
-  .phone-toggle {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-full);
-  background: var(--color-surface);
-  color: var(--color-ink);
-  cursor: pointer;
-}
 .phone-shadow { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), transparent); }
 }
 /* Reduced motion: the phone faces you and stays still, and the demo waits for play. */
@@ -392,6 +383,17 @@
 }
 @media (min-width: 768px) {
   .research-findings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.research-findings > div { text-align: center; }
+.research-icon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto var(--spacing-4);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .research-claim {
   font-size: clamp(1.5rem, 3vw, 2rem);
@@ -411,11 +413,9 @@
 }
 .research-claim sup a:hover { color: var(--color-ink); }
 .research-sources {
-  list-style: decimal;
-  padding-left: 1.25rem;
-  border-top: 1px solid var(--color-line);
-  padding-top: var(--spacing-4);
-  font-size: var(--text-small);
+  list-style: decimal inside;
+  padding-bottom: var(--spacing-12);
+  font-size: 0.75rem;
   color: var(--color-muted);
 }
 .research-sources li + li { margin-top: var(--spacing-2); }
@@ -470,4 +470,12 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+/* Phones: show the whole word, a notch higher, instead of half of it at the very bottom. */
+@media (max-width: 639px) {
+  .wordmark {
+    margin-top: -24px;
+    font-size: 25vw;
+    height: 0.8em;
+  }
 }
